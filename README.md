@@ -292,7 +292,7 @@ funktioniert unabhängig davon.
 
 ## Weiterlesen
 
-- [CONCEPT.md](CONCEPT.md) — Konzept und Phasenplan
+- [docs/produkt/CONCEPT.md](docs/produkt/CONCEPT.md) — Konzept und Phasenplan
 - [CHANGELOG.md](CHANGELOG.md) — Änderungen, die nach einem Update eine
   manuelle Anpassung erfordern
 - [lg-therma-v-esphome-modbus](https://github.com/ComicSans/lg-therma-v-esphome-modbus)

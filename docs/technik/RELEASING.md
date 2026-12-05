@@ -27,13 +27,13 @@ prüft Manifest und Repo-Struktur.
 
 ## Icon (Home-Assistant-UI)
 
-Die Quelldatei ist [`assets/icon.svg`](assets/icon.svg); daraus abgeleitet:
+Die Quelldatei ist [`assets/icon.svg`](../../assets/icon.svg); daraus abgeleitet:
 
 - `assets/icon.png` — 256×256, randlos getrimmt
 - `assets/icon@2x.png` — 512×512
 
 Die PNGs liegen zusätzlich unter
-[`custom_components/hems/brand/`](custom_components/hems/brand/) —
+[`custom_components/hems/brand/`](../../custom_components/hems/brand) —
 HACS nutzt diesen lokalen Ort als Brand-Fallback, sodass das Icon **ohne**
 externen PR sofort in HACS erscheint:
 
