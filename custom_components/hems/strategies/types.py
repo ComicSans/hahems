@@ -510,7 +510,7 @@ class PlanInput:
     wallbox_w: float | None = None
     # Grundwerte-Schalter: darf der Hausakku die Wallbox laden? Default False
     # hält die bisherige Sperre — der Akku entlädt grundsätzlich nicht in die
-    # Wallbox (CONCEPT.md, "Modulierbare Lasten weichen vor dem Speicher").
+    # Wallbox (docs/produkt/CONCEPT.md, "Modulierbare Lasten weichen vor dem Speicher").
     # Aktiv hebt er die beiden Entlade-Schutzklauseln in `_storage_control`
     # auf (Zwangsladungs-Bereinigung und Entlade-Deckel); der Akku deckt die
     # Wallbox dann, wenn sie ohnehin läuft. Der Überschuss-Vorrang

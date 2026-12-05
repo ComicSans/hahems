@@ -1,7 +1,7 @@
 # HEMS — Konzept
 
 Warum HEMS so gebaut ist, wie es gebaut ist. Was es tut, steht im
-[README](README.md); wie man es einstellt, steht im Formular selbst.
+[README](../../README.md); wie man es einstellt, steht im Formular selbst.
 
 **Ziel: Autarkie zuerst.** Das Netz ist Rückfallebene, nie Optimierungsziel.
 
