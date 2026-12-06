@@ -8,6 +8,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
+from .actuation import wiederhergestellter_modus
 from .const import (
     DEFAULT_GAIN_LEVEL,
     DOMAIN,
@@ -17,7 +18,6 @@ from .const import (
     MODE_AUTO,
     MODE_OBSERVE,
 )
-from .actuation import wiederhergestellter_modus
 from .coordinator import HemsCoordinator
 
 

@@ -42,9 +42,9 @@ def _an(res):
 
 def _aus_nach_kurzem_lauf(**kw):
     """Vor 20 min gestartet, vor 10 min wieder aus: Laufzeit 10 min < 60."""
-    werte = dict(
-        takt_sperre_min=60, start_seit_s=20 * MIN, aus_seit_s=10 * MIN
-    )
+    werte = {
+        "takt_sperre_min": 60, "start_seit_s": 20 * MIN, "aus_seit_s": 10 * MIN,
+    }
     werte.update(kw)
     return heating(**werte)
 

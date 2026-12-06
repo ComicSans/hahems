@@ -1,0 +1,6 @@
+# Version und Python-Ziel halten lokale Läufe und Hooks reproduzierbar.
+# Die Standardregeln dieser Ruff-Version gelten ohne Baseline-Ausnahmen.
+required-version = "==0.16.0"
+target-version = "py310"
+preview = false
+fix = false

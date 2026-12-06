@@ -1,3 +1,27 @@
 {
-  "outputStyle": "Proactive"
+  "outputStyle": "Proactive",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR}\"/scripts/lint-hook.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PROJECT_DIR}\"/scripts/lint-hook.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
 }
