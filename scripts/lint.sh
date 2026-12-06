@@ -12,6 +12,9 @@ if [ -x .venv/bin/ruff ]; then
   ruff_bin=.venv/bin/ruff
 elif [ -x .venv-test/bin/ruff ]; then
   ruff_bin=.venv-test/bin/ruff
+elif haupt=$(cd "$(git rev-parse --git-common-dir)/.." 2>/dev/null && pwd) && [ -x "$haupt/.venv/bin/ruff" ]; then
+  # Prüfbaum des Push-Hooks (git worktree): venv des Hauptarbeitsbaums nutzen.
+  ruff_bin="$haupt/.venv/bin/ruff"
 elif command -v ruff >/dev/null 2>&1; then
   ruff_bin=ruff
 else
