@@ -131,11 +131,11 @@ def test_coordinator_liest_den_modus_einmal_und_nutzt_modus_aktion():
 
 
 def test_nachtritt_mit_backoff():
-    from datetime import datetime, timedelta
+    from datetime import datetime, timedelta, timezone
 
     from hems.actuation import nachtritt_faellig
 
-    t = datetime(2026, 10, 12, 22, 0)
+    t = datetime(2026, 10, 12, 22, 0, tzinfo=timezone.utc)
     assert nachtritt_faellig(timedelta(seconds=60), t, None) is False
     assert nachtritt_faellig(timedelta(seconds=90), t, None) is True
     # Danach nicht im Minutentakt …
@@ -178,15 +178,15 @@ def test_kaltreserve_bekommt_eigenen_ziel_soc():
 
 
 def test_aufladen_hinweis_nennt_den_einschaltzeitpunkt():
-    from datetime import datetime
+    from datetime import datetime, timezone
 
     from hems.aufladen import aufladen_hinweis
 
-    titel, text = aufladen_hinweis(datetime(2026, 10, 12, 21, 5))
+    titel, text = aufladen_hinweis(datetime(2026, 10, 12, 21, 5, tzinfo=timezone.utc))
     assert "Akkus aufladen" in titel
     assert "seit 12.10. 21:05" in text
     assert "notfalls aus dem Netz" in text
-    _, einstellig = aufladen_hinweis(datetime(2026, 1, 2, 3, 4))
+    _, einstellig = aufladen_hinweis(datetime(2026, 1, 2, 3, 4, tzinfo=timezone.utc))
     assert "seit 02.01. 03:04" in einstellig
     _, ohne = aufladen_hinweis(None)
     assert "seit unbekannt" in ohne

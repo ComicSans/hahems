@@ -1,7 +1,7 @@
 """Wiederanlauf über den schreibenden Select statt einer Climate-Anzeige."""
 from __future__ import annotations
-
 import __future__
+
 import ast
 import asyncio
 import logging
@@ -28,15 +28,18 @@ def _laden(datei, namen, **namespace):
         k, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
     ) and k.name in namen]
     code = ast.Module(body=knoten, type_ignores=[])
-    exec(compile(code, str(BASIS / datei), "exec",
+    # Nur AST-Knoten aus versionierten Repo-Quellen, keine fremden Eingaben.
+    exec(compile(code, str(BASIS / datei), "exec",  # noqa: S102
                  flags=__future__.annotations.compiler_flag), namespace)
     return namespace
 
 
 def _heizung(**kw):
-    werte = dict(id="wp", name="WP", switch_entity=ENT,
-                 mode_heat_option="Auto", mode_cool_option="Cool",
-                 mode_off_option=OFF, outdoor_temp_entity="sensor.outdoor")
+    werte = {
+        "id": "wp", "name": "WP", "switch_entity": ENT,
+        "mode_heat_option": "Auto", "mode_cool_option": "Cool",
+        "mode_off_option": OFF, "outdoor_temp_entity": "sensor.outdoor",
+    }
     return HeatingSystem(**(werte | kw))
 
 

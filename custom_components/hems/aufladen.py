@@ -20,7 +20,9 @@ def aufladen_hinweis(seit: datetime | None) -> tuple[str, str]:
     zeit = seit.strftime("%d.%m. %H:%M") if seit else "unbekannt"
     return (
         "HEMS: Akkus aufladen aktiv",
-        f"„Akkus aufladen“ ist seit {zeit} eingeschaltet. HEMS lädt die "
-        "Akkus mit voller Leistung, notfalls aus dem Netz, und hält sie voll, "
-        "bis der Schalter ausgeschaltet wird.",
+        (
+            f"„Akkus aufladen“ ist seit {zeit} eingeschaltet. HEMS lädt die "
+            "Akkus mit voller Leistung, notfalls aus dem Netz, und hält sie voll, "
+            "bis der Schalter ausgeschaltet wird."
+        ),
     )
