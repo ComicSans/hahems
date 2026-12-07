@@ -1,6 +1,9 @@
 # Version und Python-Ziel halten lokale Läufe und Hooks reproduzierbar.
-# Die Standardregeln dieser Ruff-Version gelten ohne Baseline-Ausnahmen.
+# Standardregeln plus die Regeln der T-019-Befunde, ohne Baseline-Ausnahmen.
 required-version = "==0.16.0"
 target-version = "py310"
 preview = false
 fix = false
+
+[lint]
+extend-select = ["I", "BLE", "C4", "RUF100"]
