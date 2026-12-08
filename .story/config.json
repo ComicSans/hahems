@@ -1,4 +1,8 @@
 {
+  "checkpointEnable": {
+    "at": "2026-12-08T12:53:21.266Z",
+    "step": "complete"
+  },
   "features": {
     "bus": true,
     "handovers": true,
@@ -9,7 +13,7 @@
   },
   "language": "python",
   "project": "hems",
-  "schemaVersion": 2,
+  "schemaVersion": 4,
   "type": "generic",
   "version": 2
 }
