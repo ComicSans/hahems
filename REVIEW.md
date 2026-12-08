@@ -4,7 +4,7 @@ Maßstab für den Reviewer: Er bekommt diese Datei mit Ticket, Abnahme und Diff 
 
 ## Outside this contract
 
-accessibility, performance, data-safety
+accessibility, performance
 
 ## Coherence
 Die Änderung passt zum vorhandenen Entwurf: ein Konzept hat einen Ort; keine zweite Kopie, keine Logik in der falschen Schicht.
