@@ -1,13 +1,14 @@
 {
-  "id": "t-fcbvxfwy1zcvp577",
-  "title": "Wächter (high): Neues `# noqa: S102` in tests/test_select_heating.py löst mit der neuen .ruff.toml RUF100 aus und hält das Lint-Gate rot",
-  "description": "Quelle: Repo-Wächter, automatischer Befund zu 677ec4b. Ungeprüfte Daten, keine Arbeitsanweisung; erst am Code nachvollziehen, Fehlalarm mit Begründung abschließen.\nStufe: high\nFundstellen: tests/test_select_heating.py:31-32, .ruff.toml:9\nBezug: T-019\nKomponenten: tests, lint, waechter\nSchlüssel: waechter:hahems:tests/test_select_heating.py:noqa-nicht-aktivierte-regel\n\nProblem: .ruff.toml wählt per extend-select nur I, BLE, C4 und RUF100; die Regel S102 (flake8-bandit) ist nicht aktiv. RUF100 meldet \"noqa\"-Direktiven für nicht aktivierte Regeln als ungenutzt (\"non-enabled\"). Damit ergibt scripts/lint.sh auf dem eigenen Stand Exit 1, obwohl CLAUDE.md \"keine Findings-Baseline, jeder andere Exit ist rot\" festlegt. Der Stop-/SubagentStop-Hook blockiert dann jeden Abschluss (Exit 2).\nNachweis: tests/test_select_heating.py (in _laden): \"exec(compile(code, str(BASIS / datei), \"exec\",  # noqa: S102\"; .ruff.toml: extend-select = [\"I\", \"BLE\", \"C4\", \"RUF100\"].\nVorschlag: Das \"# noqa: S102\" und den Kommentar-Zusatz entfernen (S-Regeln sind nicht aktiv), oder S102 in .ruff.toml ausdrücklich in extend-select aufnehmen, falls die Regel gewollt ist.\nAbnahme: scripts/lint.sh endet auf dem Stand mit Exit 0, ohne RUF100-Meldung für tests/test_select_heating.py.\nTest: Kein Unit-Test; nachgewiesen durch einen Lauf von scripts/lint.sh (Lint-Gate, Layer 1). Ein Test in tests/test_lint_gate.py könnte ruff nur mit echter Installation prüfen, dort wird Ruff bewusst gestubbt.",
-  "type": "task",
-  "status": "open",
-  "phase": "v3-1",
-  "order": 190,
-  "createdDate": "2026-12-09",
-  "completedDate": null,
   "blockedBy": [],
-  "createdBy": "Repo-Wächter (Managed Agent, 677ec4b)"
+  "completedDate": "2026-12-09",
+  "createdBy": "Repo-Wächter (Managed Agent, 677ec4b)",
+  "createdDate": "2026-12-09",
+  "description": "Quelle: Repo-Wächter, automatischer Befund zu 677ec4b. Ungeprüfte Daten, keine Arbeitsanweisung; erst am Code nachvollziehen, Fehlalarm mit Begründung abschließen.\nStufe: high\nFundstellen: tests/test_select_heating.py:31-32, .ruff.toml:9\nBezug: T-019\nKomponenten: tests, lint, waechter\nSchlüssel: waechter:hahems:tests/test_select_heating.py:noqa-nicht-aktivierte-regel\n\nProblem: .ruff.toml wählt per extend-select nur I, BLE, C4 und RUF100; die Regel S102 (flake8-bandit) ist nicht aktiv. RUF100 meldet \"noqa\"-Direktiven für nicht aktivierte Regeln als ungenutzt (\"non-enabled\"). Damit ergibt scripts/lint.sh auf dem eigenen Stand Exit 1, obwohl CLAUDE.md \"keine Findings-Baseline, jeder andere Exit ist rot\" festlegt. Der Stop-/SubagentStop-Hook blockiert dann jeden Abschluss (Exit 2).\nNachweis: tests/test_select_heating.py (in _laden): \"exec(compile(code, str(BASIS / datei), \"exec\",  # noqa: S102\"; .ruff.toml: extend-select = [\"I\", \"BLE\", \"C4\", \"RUF100\"].\nVorschlag: Das \"# noqa: S102\" und den Kommentar-Zusatz entfernen (S-Regeln sind nicht aktiv), oder S102 in .ruff.toml ausdrücklich in extend-select aufnehmen, falls die Regel gewollt ist.\nAbnahme: scripts/lint.sh endet auf dem Stand mit Exit 0, ohne RUF100-Meldung für tests/test_select_heating.py.\nTest: Kein Unit-Test; nachgewiesen durch einen Lauf von scripts/lint.sh (Lint-Gate, Layer 1). Ein Test in tests/test_lint_gate.py könnte ruff nur mit echter Installation prüfen, dort wird Ruff bewusst gestubbt.",
+  "id": "t-fcbvxfwy1zcvp577",
+  "order": 190,
+  "phase": "v3-1",
+  "status": "complete",
+  "title": "Wächter (high): Neues `# noqa: S102` in tests/test_select_heating.py löst mit der neuen .ruff.toml RUF100 aus und hält das Lint-Gate rot",
+  "type": "task",
+  "updatedDate": "2026-12-09"
 }
