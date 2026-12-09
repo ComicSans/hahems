@@ -108,22 +108,39 @@ def test_hook_blockiert_fehler_auch_beim_erneuten_abschluss(
         assert "Lint-Gate fehlgeschlagen" in result.stderr
 
 
-def test_hook_blockiert_fehlendes_ruff(lint_repo):
+@pytest.mark.parametrize("retry", [False, True])
+def test_hook_blockiert_fehlendes_ruff(lint_repo, retry):
+    result = _run(
+        lint_repo, "lint-hook.sh", payload=json.dumps({"stop_hook_active": retry}),
+    )
+    assert result.returncode == 2
+    assert "requirements_lint.txt" in result.stderr
+    assert "Lint-Gate fehlgeschlagen" in result.stderr
+
+
+def test_hook_prueft_bei_jedem_abschluss_neu(lint_repo, monkeypatch):
+    _ruff(lint_repo)
+    assert _run(lint_repo, "lint-hook.sh").returncode == 0
+    monkeypatch.setenv("HEMS_TEST_RUFF_STATUS", "1")
     assert _run(lint_repo, "lint-hook.sh").returncode == 2
 
 
 @pytest.mark.parametrize("event", ["Stop", "SubagentStop"])
-def test_registrierter_hook_ruft_das_gate_auf(lint_repo, monkeypatch, event):
+@pytest.mark.parametrize("status", [1, 2])
+@pytest.mark.parametrize("retry", [False, True])
+def test_registrierter_hook_ruft_das_gate_auf(
+    lint_repo, monkeypatch, event, status, retry,
+):
     _ruff(lint_repo)
     monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(lint_repo))
-    monkeypatch.setenv("HEMS_TEST_RUFF_STATUS", "1")
+    monkeypatch.setenv("HEMS_TEST_RUFF_STATUS", str(status))
     settings = json.loads((REPO / ".claude/settings.json").read_text(encoding="utf-8"))
     handler = settings["hooks"][event][0]["hooks"][0]
     assert handler["type"] == "command"
     result = subprocess.run(
         ["/bin/bash", "-c", handler["command"]],
         cwd=lint_repo.parent,
-        input="{}",
+        input=json.dumps({"stop_hook_active": retry}),
         text=True,
         capture_output=True,
         check=False,
